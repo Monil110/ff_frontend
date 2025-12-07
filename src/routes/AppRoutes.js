@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import ProtectedRoute from "./ProtectedRoute";
 
 // Auth pages
@@ -6,6 +6,7 @@ import Login from "../auth/Login";
 import Signup from "../auth/Signup";
 
 // App pages
+import Landing from "../pages/Landing";
 import Dashboard from "../pages/Dashboard";
 import Profile from "../pages/Profile";
 import Workouts from "../pages/Workouts";
@@ -17,8 +18,9 @@ import NotFound from "../pages/NotFound";
 const AppRoutes = () => {
   return (
     <Routes>
+
       {/* Public Routes */}
-      <Route path="/" element={<Login />} />
+      <Route path="/" element={<Landing />} />
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
 
@@ -79,6 +81,7 @@ const AppRoutes = () => {
 
       {/* Catch-all route */}
       <Route path="*" element={<NotFound />} />
+
     </Routes>
   );
 };

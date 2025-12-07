@@ -1,57 +1,45 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useAuthContext } from "../context/AuthContext";
 
 const NavBar = () => {
   const { logout } = useAuthContext();
+  const location = useLocation();
+
+  const links = [
+    { to: "/dashboard", label: "Dashboard" },
+    { to: "/workouts", label: "Workouts" },
+    { to: "/diet", label: "Diet" },
+    { to: "/schedule", label: "Schedule" },
+    { to: "/reports", label: "Reports" },
+    { to: "/profile", label: "Profile" },
+  ];
 
   return (
-    <nav style={styles.nav}>
-      <div style={styles.left}>
-        <h2 style={{ color: "#fff" }}>FitFreak</h2>
-      </div>
+    <nav className="w-full bg-white shadow-md px-8 py-4 flex items-center justify-between border-b">
+      <h1 className="text-2xl font-semibold text-gray-800">FitFreak</h1>
 
-      <div style={styles.right}>
-        <Link style={styles.link} to="/dashboard">Dashboard</Link>
-        <Link style={styles.link} to="/workouts">Workouts</Link>
-        <Link style={styles.link} to="/diet">Diet</Link>
-        <Link style={styles.link} to="/schedule">Schedule</Link>
-        <Link style={styles.link} to="/reports">Reports</Link>
-        <Link style={styles.link} to="/profile">Profile</Link>
+      <div className="flex items-center space-x-6">
+        {links.map((l) => (
+          <Link
+            key={l.to}
+            to={l.to}
+            className={`text-gray-700 hover:text-blue-600 transition ${
+              location.pathname === l.to ? "text-blue-600 font-medium" : ""
+            }`}
+          >
+            {l.label}
+          </Link>
+        ))}
 
-        <button style={styles.logoutBtn} onClick={logout}>Logout</button>
+        <button
+          onClick={logout}
+          className="bg-red-500 text-white px-4 py-1 rounded-md hover:bg-red-600 transition"
+        >
+          Logout
+        </button>
       </div>
     </nav>
   );
-};
-
-const styles = {
-  nav: {
-    width: "100%",
-    padding: "10px 20px",
-    backgroundColor: "#111",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-  },
-  left: {},
-  right: {
-    display: "flex",
-    alignItems: "center",
-    gap: "20px",
-  },
-  link: {
-    color: "#fff",
-    textDecoration: "none",
-    fontSize: "16px",
-  },
-  logoutBtn: {
-    background: "#ff4444",
-    color: "#fff",
-    border: "none",
-    padding: "6px 12px",
-    cursor: "pointer",
-    borderRadius: "4px",
-  },
 };
 
 export default NavBar;
