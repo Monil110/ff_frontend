@@ -130,9 +130,9 @@ const Diet = () => {
     return (
       <>
         <NavBar />
-        <div className="flex items-center justify-center min-h-screen bg-gray-50">
+        <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-50 to-blue-100">
           <div className="text-center">
-            <div className="w-16 h-16 border-4 border-gray-300 border-t-green-500 rounded-full animate-spin mx-auto mb-4"></div>
+            <div className="w-16 h-16 border-4 border-gray-200 border-t-blue-500 rounded-full animate-spin mx-auto mb-4"></div>
             <p className="text-gray-600">Loading diet entries...</p>
           </div>
         </div>
@@ -144,52 +144,52 @@ const Diet = () => {
     <>
       <NavBar />
 
-      <div className="min-h-screen bg-gray-50 py-8 px-4">
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100 py-8 px-4">
         <div className="max-w-7xl mx-auto">
           
           {/* Header */}
           <div className="mb-8">
             <h1 className="text-3xl font-bold text-gray-900 mb-2 flex items-center gap-3">
-              <Apple className="w-8 h-8 text-green-500" />
+              <Apple className="w-8 h-8 text-blue-600" />
               Diet Tracking
             </h1>
             <p className="text-gray-600">Monitor your nutrition and reach your fitness goals</p>
           </div>
 
           {/* Today's Summary */}
-          <div className="bg-gradient-to-r from-green-500 to-emerald-600 rounded-2xl p-6 mb-8 text-white shadow-lg">
-            <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-              <Flame className="w-6 h-6" />
+          <div className="bg-white/90 backdrop-blur-sm rounded-2xl p-6 mb-8 shadow-lg border border-gray-100">
+            <h2 className="text-xl font-bold mb-4 flex items-center gap-2 text-gray-900">
+              <Flame className="w-6 h-6 text-blue-600" />
               Today's Nutrition
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div className="bg-white/20 backdrop-blur-sm rounded-xl p-4">
+              <div className="bg-blue-50 rounded-xl p-4 border border-blue-100">
                 <div className="flex items-center gap-2 mb-1">
-                  <Flame className="w-4 h-4" />
-                  <p className="text-sm opacity-90">Calories</p>
+                  <Flame className="w-4 h-4 text-blue-600" />
+                  <p className="text-sm text-gray-700">Calories</p>
                 </div>
-                <p className="text-2xl font-bold">{todayTotals.calories}</p>
+                <p className="text-2xl font-bold text-gray-900">{todayTotals.calories}</p>
               </div>
-              <div className="bg-white/20 backdrop-blur-sm rounded-xl p-4">
+              <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
                 <div className="flex items-center gap-2 mb-1">
-                  <Beef className="w-4 h-4" />
-                  <p className="text-sm opacity-90">Protein</p>
+                  <Beef className="w-4 h-4 text-gray-700" />
+                  <p className="text-sm text-gray-700">Protein</p>
                 </div>
-                <p className="text-2xl font-bold">{todayTotals.protein}g</p>
+                <p className="text-2xl font-bold text-gray-900">{todayTotals.protein}g</p>
               </div>
-              <div className="bg-white/20 backdrop-blur-sm rounded-xl p-4">
+              <div className="bg-blue-50 rounded-xl p-4 border border-blue-100">
                 <div className="flex items-center gap-2 mb-1">
-                  <Wheat className="w-4 h-4" />
-                  <p className="text-sm opacity-90">Carbs</p>
+                  <Wheat className="w-4 h-4 text-blue-600" />
+                  <p className="text-sm text-gray-700">Carbs</p>
                 </div>
-                <p className="text-2xl font-bold">{todayTotals.carbs}g</p>
+                <p className="text-2xl font-bold text-gray-900">{todayTotals.carbs}g</p>
               </div>
-              <div className="bg-white/20 backdrop-blur-sm rounded-xl p-4">
+              <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
                 <div className="flex items-center gap-2 mb-1">
-                  <Droplet className="w-4 h-4" />
-                  <p className="text-sm opacity-90">Fats</p>
+                  <Droplet className="w-4 h-4 text-gray-700" />
+                  <p className="text-sm text-gray-700">Fats</p>
                 </div>
-                <p className="text-2xl font-bold">{todayTotals.fats}g</p>
+                <p className="text-2xl font-bold text-gray-900">{todayTotals.fats}g</p>
               </div>
             </div>
           </div>
@@ -198,8 +198,8 @@ const Diet = () => {
 
             {/* Form Section */}
             <div className="lg:col-span-1">
-              <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden sticky top-8">
-                <div className="bg-gradient-to-r from-green-500 to-emerald-600 p-6 text-white">
+              <div className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg border border-gray-100 overflow-hidden sticky top-8">
+                <div className="bg-gray-900 p-6 text-white">
                   <div className="flex items-center gap-3">
                     <Plus className="w-6 h-6" />
                     <h2 className="text-xl font-bold">
@@ -223,7 +223,7 @@ const Diet = () => {
                           value={form.food}
                           onChange={(e) => setForm({ ...form, food: e.target.value })}
                           required
-                          className="w-full pl-11 pr-4 py-3 bg-gray-50 border-0 rounded-xl text-sm focus:ring-2 focus:ring-green-200 outline-none transition-all"
+                          className="w-full pl-11 pr-4 py-3 bg-gray-50 border-0 rounded-xl text-sm focus:ring-2 focus:ring-gray-200 outline-none transition-all"
                         />
                       </div>
                     </div>
@@ -241,7 +241,7 @@ const Diet = () => {
                           value={form.calories}
                           onChange={(e) => setForm({ ...form, calories: e.target.value })}
                           required
-                          className="w-full pl-11 pr-4 py-3 bg-gray-50 border-0 rounded-xl text-sm focus:ring-2 focus:ring-green-200 outline-none transition-all"
+                          className="w-full pl-11 pr-4 py-3 bg-gray-50 border-0 rounded-xl text-sm focus:ring-2 focus:ring-gray-200 outline-none transition-all"
                         />
                       </div>
                     </div>
@@ -257,7 +257,7 @@ const Diet = () => {
                           placeholder="30"
                           value={form.protein}
                           onChange={(e) => setForm({ ...form, protein: e.target.value })}
-                          className="w-full px-3 py-3 bg-gray-50 border-0 rounded-xl text-sm focus:ring-2 focus:ring-green-200 outline-none transition-all"
+                          className="w-full px-3 py-3 bg-gray-50 border-0 rounded-xl text-sm focus:ring-2 focus:ring-gray-200 outline-none transition-all"
                         />
                       </div>
                       <div>
@@ -269,7 +269,7 @@ const Diet = () => {
                           placeholder="45"
                           value={form.carbs}
                           onChange={(e) => setForm({ ...form, carbs: e.target.value })}
-                          className="w-full px-3 py-3 bg-gray-50 border-0 rounded-xl text-sm focus:ring-2 focus:ring-green-200 outline-none transition-all"
+                          className="w-full px-3 py-3 bg-gray-50 border-0 rounded-xl text-sm focus:ring-2 focus:ring-gray-200 outline-none transition-all"
                         />
                       </div>
                       <div>
@@ -281,7 +281,7 @@ const Diet = () => {
                           placeholder="15"
                           value={form.fats}
                           onChange={(e) => setForm({ ...form, fats: e.target.value })}
-                          className="w-full px-3 py-3 bg-gray-50 border-0 rounded-xl text-sm focus:ring-2 focus:ring-green-200 outline-none transition-all"
+                          className="w-full px-3 py-3 bg-gray-50 border-0 rounded-xl text-sm focus:ring-2 focus:ring-gray-200 outline-none transition-all"
                         />
                       </div>
                     </div>
@@ -299,7 +299,7 @@ const Diet = () => {
                             value={form.date}
                             onChange={(e) => setForm({ ...form, date: e.target.value })}
                             required
-                            className="w-full pl-11 pr-3 py-3 bg-gray-50 border-0 rounded-xl text-sm focus:ring-2 focus:ring-green-200 outline-none transition-all"
+                            className="w-full pl-11 pr-3 py-3 bg-gray-50 border-0 rounded-xl text-sm focus:ring-2 focus:ring-gray-200 outline-none transition-all"
                           />
                         </div>
                       </div>
@@ -314,7 +314,7 @@ const Diet = () => {
                             value={form.time}
                             onChange={(e) => setForm({ ...form, time: e.target.value })}
                             required
-                            className="w-full pl-11 pr-3 py-3 bg-gray-50 border-0 rounded-xl text-sm focus:ring-2 focus:ring-green-200 outline-none transition-all"
+                            className="w-full pl-11 pr-3 py-3 bg-gray-50 border-0 rounded-xl text-sm focus:ring-2 focus:ring-gray-200 outline-none transition-all"
                           />
                         </div>
                       </div>
@@ -357,10 +357,10 @@ const Diet = () => {
             <div className="lg:col-span-2">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
-                  <Apple className="w-6 h-6 text-green-500" />
+                  <Apple className="w-6 h-6 text-blue-600" />
                   Diet Entries
                 </h2>
-                <span className="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-medium">
+                <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">
                   {dietList.length} entries
                 </span>
               </div>
@@ -378,7 +378,7 @@ const Diet = () => {
                   ))}
                 </div>
               ) : (
-                <div className="bg-white rounded-2xl p-12 text-center border border-gray-100">
+                <div className="bg-white/90 backdrop-blur-sm rounded-2xl p-12 text-center border border-gray-100">
                   <Apple className="w-16 h-16 text-gray-300 mx-auto mb-4" />
                   <h3 className="text-lg font-semibold text-gray-900 mb-2">No diet entries yet</h3>
                   <p className="text-gray-500 mb-6">Start tracking your meals to monitor your nutrition</p>
@@ -389,21 +389,21 @@ const Diet = () => {
           </div>
 
           {/* Tips Section */}
-          <div className="mt-8 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+          <div className="mt-8 bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg border border-gray-100 p-6">
             <h3 className="text-lg font-bold text-gray-900 mb-3 flex items-center gap-2">
               💡 Nutrition Tips
             </h3>
             <div className="grid md:grid-cols-3 gap-4 text-sm text-gray-600">
               <div className="flex items-start gap-2">
-                <span className="text-green-500">•</span>
+                <span className="text-blue-600">•</span>
                 <span>Log your meals immediately after eating for accurate tracking</span>
               </div>
               <div className="flex items-start gap-2">
-                <span className="text-green-500">•</span>
+                <span className="text-blue-600">•</span>
                 <span>Balance your macros: aim for adequate protein, moderate carbs, and healthy fats</span>
               </div>
               <div className="flex items-start gap-2">
-                <span className="text-green-500">•</span>
+                <span className="text-blue-600">•</span>
                 <span>Stay consistent with your calorie goals for best results</span>
               </div>
             </div>
@@ -430,13 +430,13 @@ const DietCard = ({ diet, onEdit, onDelete, isToday }) => {
   };
 
   return (
-    <div className={`bg-white rounded-2xl shadow-sm border p-5 transition-all hover:shadow-md ${isToday ? 'border-green-200 bg-green-50/50' : 'border-gray-100'}`}>
+    <div className={`bg-white/90 backdrop-blur-sm rounded-2xl shadow-sm border p-5 transition-all hover:shadow-md ${isToday ? 'border-blue-200 bg-blue-50/50' : 'border-gray-100'}`}>
       <div className="flex items-start justify-between gap-4 mb-4">
         <div className="flex-1">
           <div className="flex items-center gap-2 mb-2">
             <h3 className="text-lg font-semibold text-gray-900">{diet.food}</h3>
             {isToday && (
-              <span className="px-2 py-0.5 bg-green-500 text-white text-xs font-medium rounded-full">
+              <span className="px-2 py-0.5 bg-blue-500 text-white text-xs font-medium rounded-full">
                 Today
               </span>
             )}
@@ -444,11 +444,11 @@ const DietCard = ({ diet, onEdit, onDelete, isToday }) => {
           
           <div className="flex flex-wrap gap-4 text-sm text-gray-600 mb-3">
             <div className="flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-green-500" />
+              <Calendar className="w-4 h-4 text-blue-600" />
               <span>{formatDate(diet.date)}</span>
             </div>
             <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4 text-green-500" />
+              <Clock className="w-4 h-4 text-blue-600" />
               <span>{formatTime(diet.time)}</span>
             </div>
           </div>
@@ -474,30 +474,30 @@ const DietCard = ({ diet, onEdit, onDelete, isToday }) => {
 
       {/* Nutrition Info */}
       <div className="grid grid-cols-4 gap-3">
-        <div className="bg-gradient-to-br from-orange-50 to-red-50 rounded-lg p-3 border border-orange-100">
+        <div className="bg-blue-50 rounded-lg p-3 border border-blue-100">
           <div className="flex items-center gap-1 mb-1">
-            <Flame className="w-3 h-3 text-orange-500" />
+            <Flame className="w-3 h-3 text-blue-600" />
             <p className="text-xs text-gray-600">Calories</p>
           </div>
           <p className="text-lg font-bold text-gray-900">{diet.calories}</p>
         </div>
-        <div className="bg-gradient-to-br from-red-50 to-pink-50 rounded-lg p-3 border border-red-100">
+        <div className="bg-gray-50 rounded-lg p-3 border border-gray-200">
           <div className="flex items-center gap-1 mb-1">
-            <Beef className="w-3 h-3 text-red-500" />
+            <Beef className="w-3 h-3 text-gray-700" />
             <p className="text-xs text-gray-600">Protein</p>
           </div>
           <p className="text-lg font-bold text-gray-900">{diet.protein}g</p>
         </div>
-        <div className="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-lg p-3 border border-blue-100">
+        <div className="bg-blue-50 rounded-lg p-3 border border-blue-100">
           <div className="flex items-center gap-1 mb-1">
-            <Wheat className="w-3 h-3 text-blue-500" />
+            <Wheat className="w-3 h-3 text-blue-600" />
             <p className="text-xs text-gray-600">Carbs</p>
           </div>
           <p className="text-lg font-bold text-gray-900">{diet.carbs}g</p>
         </div>
-        <div className="bg-gradient-to-br from-yellow-50 to-amber-50 rounded-lg p-3 border border-yellow-100">
+        <div className="bg-gray-50 rounded-lg p-3 border border-gray-200">
           <div className="flex items-center gap-1 mb-1">
-            <Droplet className="w-3 h-3 text-yellow-500" />
+            <Droplet className="w-3 h-3 text-gray-700" />
             <p className="text-xs text-gray-600">Fats</p>
           </div>
           <p className="text-lg font-bold text-gray-900">{diet.fats}g</p>

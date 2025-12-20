@@ -61,9 +61,9 @@ const Profile = () => {
     return (
       <>
         <NavBar />
-        <div className="flex items-center justify-center min-h-screen bg-gray-50">
+        <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-50 to-blue-100">
           <div className="text-center">
-            <div className="w-16 h-16 border-4 border-gray-300 border-t-gray-900 rounded-full animate-spin mx-auto mb-4"></div>
+            <div className="w-16 h-16 border-4 border-gray-200 border-t-blue-500 rounded-full animate-spin mx-auto mb-4"></div>
             <p className="text-gray-600">Loading profile...</p>
           </div>
         </div>
@@ -75,27 +75,30 @@ const Profile = () => {
     <>
       <NavBar />
 
-      <div className="min-h-screen bg-gray-50 py-8 px-4">
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100 py-8 px-4">
         <div className="max-w-2xl mx-auto">
           
           {/* Header */}
           <div className="mb-8">
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">My Profile</h1>
+            <h1 className="text-3xl font-bold text-gray-900 mb-2 flex items-center gap-3">
+              <User className="w-8 h-8 text-blue-600" />
+              My Profile
+            </h1>
             <p className="text-gray-600">Manage your personal information and fitness details</p>
           </div>
 
           {/* Profile Card */}
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
             
             {/* Profile Header */}
-            <div className="bg-gradient-to-r from-orange-500 to-pink-500 p-8 text-white">
+            <div className="bg-gray-900 p-8 text-white">
               <div className="flex items-center gap-4">
                 <div className="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border-4 border-white/30">
                   <User className="w-10 h-10" />
                 </div>
                 <div>
                   <h2 className="text-2xl font-bold">{form.firstName} {form.lastName}</h2>
-                  <p className="text-white/90">{form.phone || "No phone number"}</p>
+                  <p className="text-gray-300">{form.phone || "No phone number"}</p>
                 </div>
               </div>
             </div>
@@ -107,7 +110,7 @@ const Profile = () => {
                 {/* Personal Information Section */}
                 <div>
                   <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                    <User className="w-5 h-5 text-orange-500" />
+                    <User className="w-5 h-5 text-blue-600" />
                     Personal Information
                   </h3>
                   
@@ -121,7 +124,7 @@ const Profile = () => {
                         value={form.firstName}
                         onChange={(e) => setForm({ ...form, firstName: e.target.value })}
                         required
-                        className="w-full px-4 py-3 bg-gray-50 border-0 rounded-xl text-sm focus:ring-2 focus:ring-orange-200 outline-none transition-all"
+                        className="w-full px-4 py-3 bg-gray-50 border-0 rounded-xl text-sm focus:ring-2 focus:ring-gray-200 outline-none transition-all"
                         placeholder="Enter first name"
                       />
                     </div>
@@ -135,7 +138,7 @@ const Profile = () => {
                         value={form.lastName}
                         onChange={(e) => setForm({ ...form, lastName: e.target.value })}
                         required
-                        className="w-full px-4 py-3 bg-gray-50 border-0 rounded-xl text-sm focus:ring-2 focus:ring-orange-200 outline-none transition-all"
+                        className="w-full px-4 py-3 bg-gray-50 border-0 rounded-xl text-sm focus:ring-2 focus:ring-gray-200 outline-none transition-all"
                         placeholder="Enter last name"
                       />
                     </div>
@@ -151,7 +154,7 @@ const Profile = () => {
                         type="tel"
                         value={form.phone}
                         onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                        className="w-full pl-11 pr-4 py-3 bg-gray-50 border-0 rounded-xl text-sm focus:ring-2 focus:ring-orange-200 outline-none transition-all"
+                        className="w-full pl-11 pr-4 py-3 bg-gray-50 border-0 rounded-xl text-sm focus:ring-2 focus:ring-gray-200 outline-none transition-all"
                         placeholder="Enter phone number"
                       />
                     </div>
@@ -164,7 +167,7 @@ const Profile = () => {
                 {/* Fitness Information Section */}
                 <div>
                   <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                    <Calendar className="w-5 h-5 text-orange-500" />
+                    <Calendar className="w-5 h-5 text-blue-600" />
                     Fitness Details
                   </h3>
                   
@@ -179,7 +182,7 @@ const Profile = () => {
                           type="number"
                           value={form.age}
                           onChange={(e) => setForm({ ...form, age: e.target.value })}
-                          className="w-full pl-11 pr-4 py-3 bg-gray-50 border-0 rounded-xl text-sm focus:ring-2 focus:ring-orange-200 outline-none transition-all"
+                          className="w-full pl-11 pr-4 py-3 bg-gray-50 border-0 rounded-xl text-sm focus:ring-2 focus:ring-gray-200 outline-none transition-all"
                           placeholder="Age"
                         />
                       </div>
@@ -195,7 +198,7 @@ const Profile = () => {
                           type="number"
                           value={form.height}
                           onChange={(e) => setForm({ ...form, height: e.target.value })}
-                          className="w-full pl-11 pr-4 py-3 bg-gray-50 border-0 rounded-xl text-sm focus:ring-2 focus:ring-orange-200 outline-none transition-all"
+                          className="w-full pl-11 pr-4 py-3 bg-gray-50 border-0 rounded-xl text-sm focus:ring-2 focus:ring-gray-200 outline-none transition-all"
                           placeholder="Height"
                         />
                       </div>
@@ -211,7 +214,7 @@ const Profile = () => {
                           type="number"
                           value={form.weight}
                           onChange={(e) => setForm({ ...form, weight: e.target.value })}
-                          className="w-full pl-11 pr-4 py-3 bg-gray-50 border-0 rounded-xl text-sm focus:ring-2 focus:ring-orange-200 outline-none transition-all"
+                          className="w-full pl-11 pr-4 py-3 bg-gray-50 border-0 rounded-xl text-sm focus:ring-2 focus:ring-gray-200 outline-none transition-all"
                           placeholder="Weight"
                         />
                       </div>
@@ -221,7 +224,7 @@ const Profile = () => {
 
                 {/* Stats Display */}
                 {form.height && form.weight && (
-                  <div className="bg-gradient-to-br from-orange-50 to-pink-50 rounded-xl p-6 border border-orange-100">
+                  <div className="bg-blue-50 rounded-xl p-6 border border-blue-100">
                     <h4 className="text-sm font-medium text-gray-700 mb-3">Your Stats</h4>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
@@ -232,7 +235,7 @@ const Profile = () => {
                       </div>
                       <div>
                         <p className="text-xs text-gray-600 mb-1">Status</p>
-                        <p className="text-sm font-semibold text-orange-600">
+                        <p className="text-sm font-semibold text-blue-600">
                           {(() => {
                             const bmi = form.weight / ((form.height / 100) ** 2);
                             if (bmi < 18.5) return "Underweight";
@@ -266,19 +269,19 @@ const Profile = () => {
           </div>
 
           {/* Tips Card */}
-          <div className="mt-6 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+          <div className="mt-6 bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg border border-gray-100 p-6">
             <h3 className="text-lg font-semibold text-gray-900 mb-3">💡 Profile Tips</h3>
             <ul className="space-y-2 text-sm text-gray-600">
               <li className="flex items-start gap-2">
-                <span className="text-orange-500 mt-1">•</span>
+                <span className="text-blue-600 mt-1">•</span>
                 <span>Keep your information up to date for accurate fitness tracking</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-orange-500 mt-1">•</span>
+                <span className="text-blue-600 mt-1">•</span>
                 <span>Your height and weight help calculate BMI and calorie goals</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-orange-500 mt-1">•</span>
+                <span className="text-blue-600 mt-1">•</span>
                 <span>Age helps personalize workout recommendations</span>
               </li>
             </ul>
